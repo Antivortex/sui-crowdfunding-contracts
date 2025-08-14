@@ -1,0 +1,23 @@
+[package]
+name = "Funding"
+version = "0.0.1"
+edition = "2024"
+
+[dependencies]
+# Use the specific commit hash that Circle's USDC package uses
+Sui = { git = "https://github.com/MystenLabs/sui.git", subdir = "crates/sui-framework/packages/sui-framework", rev = "a4185da5659d8d299d34e1bb2515ff1f7e32a20a" }
+# SuiStdlib dependency was causing issues, commenting it out as it might not be needed
+# SuiStdlib = { git = "https://github.com/MystenLabs/sui.git", subdir = "crates/sui-framework/packages/sui-stdlib", rev = "framework/mainnet" }
+
+# For development and testing
+usdc = { git = "https://github.com/circlefin/stablecoin-sui.git", subdir = "packages/usdc", rev = "master", override_addresses = { "usdc" = "0xa1ec7fc00a6f40db9693ad1415d0c193ad3906494428cf252621037bd7117e29" } }
+
+[addresses]
+funding_addr = "0x0"
+sui = "0x2"
+
+# Comment this out as we're now using the override above
+# usdc = "0xa1ec7fc00a6f40db9693ad1415d0c193ad3906494428cf252621037bd7117e29"
+
+# For mainnet (change the override address above when deploying to mainnet)
+# usdc mainnet: 0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7
